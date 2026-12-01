@@ -15,6 +15,12 @@ ENTRY = (
     "to lift the loose fibres, then discarded, fibres and all."
 )
 
+# The gate the house scorer applies: /output/entry.txt must be UTF-8
+# text of 1 to 280 characters, not only white space. Fail loudly here
+# rather than shipping an entry the gate would refuse.
+assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars, gate allows 1-280"
+assert ENTRY.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
